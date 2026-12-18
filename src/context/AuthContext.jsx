@@ -93,15 +93,14 @@ export function AuthProvider({ children }) {
       if (error) throw error;
       return data;
     },
-    async signInWithGoogle(remember = true) {
+    async resendSignupVerification(email) {
       const client = requireSupabase();
-      setRememberSession(remember);
-      const { data, error } = await client.auth.signInWithOAuth({
-        provider: 'google',
-        options: { redirectTo: getRedirectUrl('dashboard') },
+      const { error } = await client.auth.resend({
+        type: 'signup',
+        email: email.trim().toLowerCase(),
+        options: { emailRedirectTo: getRedirectUrl('login?verified=1') },
       });
       if (error) throw error;
-      return data;
     },
     async signOut() {
       const client = requireSupabase();

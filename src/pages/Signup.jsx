@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import AuthLayout from '../components/AuthLayout';
 import PasswordField from '../components/PasswordField';
-import GoogleButton from '../components/GoogleButton';
 import StatusMessage from '../components/StatusMessage';
 import { useAuth } from '../context/AuthContext';
 import { getAuthErrorMessage } from '../lib/authErrors';
@@ -10,7 +9,7 @@ import { getPasswordError, getPasswordStrength, isValidEmail } from '../lib/vali
 import '../styles/Signup.css';
 
 export default function Signup() {
-  const { signUp, signInWithGoogle, configured } = useAuth();
+  const { signUp, configured } = useAuth();
   const navigate = useNavigate();
   const [form, setForm] = useState({ name: '', email: '', password: '', confirmPassword: '' });
   const [errors, setErrors] = useState({});
@@ -40,7 +39,7 @@ export default function Signup() {
     try {
       const { session } = await signUp(form);
       if (session) {
-        navigate('/dashboard', { replace: true });
+        navigate('/thank-you', { replace: true });
       } else {
         setSuccess(`If an account can be created for ${form.email.trim()}, check that inbox for a verification link.`);
       }
@@ -51,21 +50,10 @@ export default function Signup() {
     }
   };
 
-  const continueWithGoogle = async () => {
-    setFormError('');
-    setLoading(true);
-    try {
-      await signInWithGoogle();
-    } catch (error) {
-      setFormError(getAuthErrorMessage(error));
-      setLoading(false);
-    }
-  };
-
   const strengthLabel = ['Too weak', 'Fair', 'Good', 'Strong', 'Excellent'][strength];
 
   return (
-    <AuthLayout eyebrow="Start for free" title="Create your account" subtitle="Join Nova and bring your best work together.">
+    <AuthLayout eyebrow="Student registration" title="Create your account" subtitle="Set up your student account to get started.">
       {!configured && <StatusMessage type="error" message="Authentication is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY." />}
       <StatusMessage type="error" message={formError} />
       <StatusMessage type="success" message={success} />
@@ -92,9 +80,7 @@ export default function Signup() {
         {errors.terms && <p className="field-error terms-error">{errors.terms}</p>}
         <button className="primary-button" type="submit" disabled={loading || !configured}>{loading ? <><span className="spinner" /> Creating account...</> : 'Create account'}</button>
       </form>
-      <div className="divider"><span>or sign up with</span></div>
-      <GoogleButton label="Continue with Google" onClick={continueWithGoogle} disabled={loading || !configured} />
-      <p className="auth-switch">Already have an account? <Link to="/login">Sign in</Link></p>
+      <p className="auth-switch">Already registered? <Link to="/login">Sign in</Link></p>
     </AuthLayout>
   );
 }

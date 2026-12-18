@@ -26,9 +26,7 @@ In **Authentication → URL Configuration**:
   - `https://syedismailmethappa.github.io/mohammed/**`
   - `http://localhost:5173/**`
 
-Enable email confirmation under **Authentication → Providers → Email**. Verification redirects to the login page; password reset redirects to the reset form.
-
-The existing Google buttons use Supabase OAuth. To enable them, configure the Google provider under **Authentication → Providers → Google** and add the Supabase callback URL shown there to the Google OAuth client's authorized redirect URIs. The Google client secret belongs in Supabase, never in this frontend.
+Enable email confirmation under **Authentication → Providers → Email**. Verification redirects to the login page; password reset redirects to the reset form. If sign-in reports an unconfirmed email, use the login page's resend link and confirm the newest email before trying again.
 
 ## 4. Configure GitHub Actions
 
@@ -48,4 +46,4 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:5173/mohammed/login`. Test email signup and verification, sign-in, Google sign-in if enabled, password reset and update, dashboard refresh, and sign-out using your own Supabase project. Without the environment values, the UI reports that authentication is not configured and auth actions remain disabled.
+Open `http://localhost:5173/mohammed/login`. Test email signup and verification, sign-in, password reset and update, dashboard refresh, and sign-out using your own Supabase project. Without the environment values, the UI reports that authentication is not configured and auth actions remain disabled.

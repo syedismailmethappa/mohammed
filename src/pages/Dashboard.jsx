@@ -54,7 +54,7 @@ export default function Dashboard() {
   const displayName = profileName || user.email?.split('@')[0] || 'there';
 
   return (
-    <AuthLayout eyebrow="Your workspace" title={`Welcome, ${displayName}`} subtitle="You're signed in to your Nova account.">
+    <AuthLayout eyebrow="Your workspace" title={`Welcome, ${displayName}`} subtitle="You're signed in to the Student Portal.">
       <div className="dashboard-details">
         <div>
           <span>Name</span>

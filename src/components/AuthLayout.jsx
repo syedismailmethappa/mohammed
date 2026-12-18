@@ -9,9 +9,9 @@ export default function AuthLayout({ children, eyebrow = 'Welcome back', title, 
         <aside className="brand-panel">
           <div className="brand-mark"><Sparkles size={20} /></div>
           <div className="brand-copy">
-            <p className="brand-name">nova</p>
-            <h2>Work beautifully.<br />Move confidently.</h2>
-            <p>One thoughtful workspace for ambitious teams and their best ideas.</p>
+            <p className="brand-name">Student Portal</p>
+            <h2>Student access.<br />Made simple.</h2>
+            <p>A college authentication project presented by Mohammed Riyaz.</p>
           </div>
           <div className="brand-visual" aria-hidden="true">
             <div className="orb orb-one" />
@@ -27,7 +27,7 @@ export default function AuthLayout({ children, eyebrow = 'Welcome back', title, 
         <div className="form-panel">
           <div className="mobile-brand">
             <div className="brand-mark"><Sparkles size={18} /></div>
-            <span>nova</span>
+            <span>Student Portal</span>
           </div>
           <div className="form-container">
             <p className="eyebrow">{eyebrow}</p>
